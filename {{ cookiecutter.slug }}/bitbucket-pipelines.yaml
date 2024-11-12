@@ -1,0 +1,92 @@
+definitions:
+  steps:
+    # NOTE: need to run w/o sandbox
+    #   https: //getsupport.atlassian.com/servicedesk/customer/portal/11/BBS-121913
+    - step: &node-step
+        image:
+          name: us-docker.pkg.dev/operations-214718/pryon/nodejs-builder:0.1.0-master.1039
+          username: _json_key_base64
+          password: $GCLOUD_API_KEYFILE
+        caches:
+          - node
+
+    - step: &init
+        <<: *base-step
+        name: Lint & Unit test
+        artifacts:
+          - node_modules/**
+        script:
+          - export PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true
+          - export CHROME_LAUNCH_PROFILE="nosandbox"
+          - npm install -D
+
+    - step: &test
+        <<: *base-step
+        name: Test
+        caches:
+          - node
+        script:
+          - npm run test
+
+    - step: &build
+        <<: *base-step
+        name: Build
+        image: docker.io/google/cloud-sdk:latest
+        artifacts: [ vulnscan/* ]
+        caches: [ docker ]
+        script:
+          - echo "Not Implemented"
+          # - docker build -t $APP_NAME .
+          # - docker push $APP_NAME:$VERSION
+
+    - step: &release
+        <<: *base-step
+        name: Build
+        image: docker.io/google/cloud-sdk:latest
+        caches: [ docker ]
+        script:
+          - echo "Not Implemented"
+
+    - step: &collect-coverage
+        <<: *base-step
+        name: Collect Test Coverage Reports
+        image: docker.io/google/cloud-sdk:latest
+        script:
+          - echo "Not Implemented"
+
+    - step: &collect-vulnerabilities
+        <<: *base-step
+        name: Collect vulnscan
+        image: docker.io/google/cloud-sdk:latest
+        artifacts: [vulnscan/*]
+        services:
+          - docker
+        script:
+          - echo "Not Implemented"
+          # TODO: Encorporate the vulnerability scan script
+          # - chown -R 165536:165536 vulnscan
+          # - echo "${GCLOUD_API_KEYFILE}" | base64 --decode > gcloud.json
+          # - gcloud auth activate-service-account --key-file gcloud.json
+          # - gcloud auth configure-docker "us-docker.pkg.dev"
+          # - pipe: docker://us-docker.pkg.dev/operations-214718/pryon/vulnscan:0.1.0
+          #   variables:
+          #     COALESCE: "True"
+
+pipelines:
+  branches:
+    main:
+      - step: *init
+      - step: *build
+      - step: *release
+      - parallel:
+        - step: *collect-coverage
+        - step: *collect-vulnerabilities
+
+    pull-requests:
+      - step: *init
+      - step: *lint
+      - step: *test
+      - step: *build
+      - parallel:
+        - step: *collect-coverage
+        - step: *collect-vulnerabilities

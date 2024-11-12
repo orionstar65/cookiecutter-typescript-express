@@ -1,0 +1,65 @@
+{
+  "name": "{{ cookiecutter.slug }}",
+  "version": "{{ cookiecutter.version }}",
+  "license": "UNLICENSED",
+  "author": "{{ cookiecutter.author }}",
+  "description": "{{ cookiecutter.description }}",
+  "homepage": "https://bitbucket.org/pryoninc/{{ cookiecutter.slug }}#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+ssh://git@bitbucket.org/pryoninc/{{ cookiecutter.slug }}.git"
+  },
+  "bugs": {
+    "url": "https://bitbucket.org/pryoninc/{{ cookiecutter.slug }}/issues"
+  },
+  "keywords": [
+    "api",
+    "express",
+    "typescript"
+  ],
+  "main": "dist/index.js",
+  "type": "module",
+  "dependencies": {
+    "@tsconfig/node22": "^22.0.0",
+    "concurrently": "^9.0.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "error-handler-json": "^2.1.0",
+    "express": "^4.21.1",
+    "express-list-routes": "^1.2.4",
+    "morgan": "^1.10.0"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.26.0",
+    "@babel/eslint-parser": "^7.25.9",
+    "@eslint/js": "^9.14.0",
+    "@types/cors": "^2.8.17",
+    "@types/eslint__js": "^8.42.3",
+    "@types/express": "^5.0.0",
+    "@types/morgan": "^1.9.9",
+    "@types/node": "^22.7.9",
+    "@typescript-eslint/eslint-plugin": "^8.14.0",
+    "@typescript-eslint/parser": "^8.14.0",
+    "eslint": "^9.14.0",
+    "prettier": "^3.3.3",
+    "shx": "^0.3.4",
+    "ts-jest": "^29.2.5",
+    "tsc-alias": "^1.8.10",
+    "tsconfig-paths": "^4.2.0",
+    "tslint": "^5.20.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "typescript-eslint": "^8.14.0"
+  },
+  "scripts": {
+    "build": "npm run clean && tsc -b && tsc-alias",
+    "clean": "shx rm -rf ./dist/ ./.logs/",
+    "format": "prettier --write src",
+    "lint": "eslint src/**/*.ts && prettier --check src",
+    "login": "npx google-artifactregistry-auth",
+    "start": "tsx src/index.ts",
+    "start:prod": "npm run build && node ./dist/index.js",
+    "start:development": "tsc --watch & NODE_ENV=development node -r tsconfig-paths & tsx src/index.ts",
+    "test": "jest ./test/*.ts"
+  }
+}

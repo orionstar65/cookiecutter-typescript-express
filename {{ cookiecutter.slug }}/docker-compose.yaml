@@ -1,0 +1,17 @@
+name: "{{ cookiecutter.slug }}"
+
+services:
+  devbox: &devbox
+    build:
+      context: .
+    command: "/bin/sh"
+    env_file: ".env"
+    volumes:
+      - ".:/app"
+
+  app:
+    <<: *devbox
+    container_name: "${COMPOSE_PROJECT_NAME}/app"
+    command: "npm run start:development"
+    ports:
+      - "8080:8080"
