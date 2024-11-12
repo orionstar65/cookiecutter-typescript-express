@@ -14,7 +14,7 @@
 # Create a git repository in the local package directory.
 git init
 git add .
-git commit -am "Generated from pryoninc:cookiecutter-python-package"
+git commit -am "Generated from pryoninc:cookiecutter-typescript-express"
 
 # # Push the local repo to Bitbucket
 # git remote add origin git@bitbucket.org:pryoninc/{{ cookiecutter.slug }}.git

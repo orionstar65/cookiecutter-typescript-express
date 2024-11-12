@@ -3,17 +3,17 @@
 Cookiecutter Python Package is a `cookiecutter` template that makes generating
 new Python packages at Pryon easier and more standardized!
 
-Follow the [Setting up Python][0] instructions to ensure you have `cookiecutter`
+Follow the [Setting up TypeScript][0] instructions to ensure you have `cookiecutter`
 configured according to Pryon Python Standards.
 
 ## Usage
 
-Assuming you've completed [Setting Up Python][0], you should be able to target
+Assuming you've completed [Setting Up TypeScript][0], you should be able to target
 the `pryoninc` alias to render this as the base template for your new package.
 
 ```shell
-$ cookiecutter pryoninc:cookiecutter-python-package
-You've downloaded /Users/cdimarebaits/.cookiecutters/cookiecutter-python-package before. Is it okay to delete and re-download it? [y/n] (y):
+$ cookiecutter pryoninc:cookiecutter-typescript-express
+You've downloaded /Users/cdimarebaits/.cookiecutters/cookiecutter-typescript-express before. Is it okay to delete and re-download it? [y/n] (y):
 Enter passphrase for key '/Users/cdimarebaits/.ssh/id_rsa':
   [1/8] author (Christian DiMare-Baits):
   [2/8] username (cdimarebaits):
@@ -48,7 +48,7 @@ total 36K
 $ cat ./test/README.md
 # Test Package
 
-A package to test that an engineer has setup Python and Bitbucket correctly.
+A package to test that an engineer has setup TypeScript and Bitbucket correctly.
 ...
 ```
 
@@ -61,7 +61,7 @@ commit 665f447c5a5188dcf972ed9cf19abe980f5bcdd2 (HEAD -> main)
 Author: Christian DiMare-Baits <cdimarebaits@pryoninc.com>
 Date:   Mon Aug 26 09:51:32 2024 -0500
 
-    Generated from pryoninc:cookiecutter-python-package
+    Generated from pryoninc:cookiecutter-typescript-express
 ```
 
 [0]: https://pryoninc.atlassian.net/wiki/x/MgBbjw
