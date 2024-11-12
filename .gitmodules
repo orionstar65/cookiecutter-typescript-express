@@ -1,0 +1,3 @@
+[submodule "hello-express"]
+	path = hello-express
+	url = git@bitbucket.org:pryoninc/hello-express.git
