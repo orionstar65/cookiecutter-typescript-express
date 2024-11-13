@@ -8,10 +8,12 @@ services:
     env_file: ".env"
     volumes:
       - ".:/app"
+      - "./docker/secrets:/var/secrets"
 
   app:
-    <<: *devbox
-    container_name: "${COMPOSE_PROJECT_NAME}/app"
+    container_name: "${COMPOSE_PROJECT_NAME}.app"
     command: "npm run start:development"
     ports:
       - "8080:8080"
+    volumes:
+      - "./docker/secrets:/var/secrets"
