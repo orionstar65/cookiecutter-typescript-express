@@ -12,43 +12,61 @@ Assuming you've completed [Setting Up TypeScript][0], you should be able to targ
 the `pryoninc` alias to render this as the base template for your new package.
 
 ```shell
-$ cookiecutter pryoninc:cookiecutter-typescript-express
+cdimarebaits@JC4DTD9T9W cookiecutter-typescript-express % cookiecutter pryoninc:cookiecutter-typescript-express
 You've downloaded /Users/cdimarebaits/.cookiecutters/cookiecutter-typescript-express before. Is it okay to delete and re-download it? [y/n] (y):
 Enter passphrase for key '/Users/cdimarebaits/.ssh/id_rsa':
   [1/8] author (Christian DiMare-Baits):
   [2/8] username (cdimarebaits):
   [3/8] email (cdimarebaits@pryoninc.com):
-  [4/8] name (Hello Package): Test Package
-  [5/8] slug (test-package):
-  [6/8] package (test_package): pryontest
+  [4/8] name (Hello Express): Test Express
+  [5/8] slug (test-express):
+  [6/8] package (test_express):
   [7/8] version (0.1.0):
-  [8/8] description (A package that says hello!): A package to test that an engineer has setup Python and Bitbucket correctly.
+  [8/8] description (Example express app template.):
+Initialized empty Git repository in /Users/cdimarebaits/Documents/bitbucket.org/pryoninc/projects/templates/cookiecutter-typescript-express/test-express/.git/
+[main (root-commit) b4eca7b] Generated from pryoninc:cookiecutter-typescript-express
+ 17 files changed, 8155 insertions(+)
+ create mode 100644 .dockerignore
+ create mode 100644 .gitignore
+ create mode 100644 .npmrc
+ create mode 100644 Dockerfile
+ create mode 100644 README.md
+ create mode 100644 TODO.md
+ create mode 100644 bitbucket-pipelines.yaml
+ create mode 100644 docker-compose.yaml
+ create mode 100644 eslint.config.mjs
+ create mode 100644 jest.config.js
+ create mode 100644 package-lock.json
+ create mode 100644 package.json
+ create mode 100644 src/index.ts
+ create mode 100644 src/routes.ts
+ create mode 100644 src/settings.ts
+ create mode 100644 test/pass.test.ts
+ create mode 100644 tsconfig.json
 ```
 
 The new package is generated in your current working directory.
 
 ```shell
-$ ls ./test-package
-total 36K
-   0 drwxr-xr-x 4 cdimarebaits staff  128 Aug 26 09:34 docs/
-   0 drwxr-xr-x 3 cdimarebaits staff   96 Aug 26 09:34 src/
-   0 drwxr-xr-x 3 cdimarebaits staff   96 Aug 26 09:34 tests/
-4.0K -rw-r--r-- 1 cdimarebaits staff 3.1K Aug 26 09:34 .gitignore
-4.0K -rw-r--r-- 1 cdimarebaits staff  153 Aug 26 09:34 MANIFEST.in
-4.0K -rw-r--r-- 1 cdimarebaits staff 1.1K Aug 26 09:34 README.md
-4.0K -rw-r--r-- 1 cdimarebaits staff  109 Aug 26 09:34 mkdocs.yml
-4.0K -rw-r--r-- 1 cdimarebaits staff  672 Aug 26 09:34 pyproject.toml
-4.0K -rw-r--r-- 1 cdimarebaits staff   42 Aug 26 09:34 requirements.test.txt
-   0 -rw-r--r-- 1 cdimarebaits staff    0 Aug 26 09:34 requirements.txt
-4.0K -rw-r--r-- 1 cdimarebaits staff 1.2K Aug 26 09:34 ruff.toml
-   0 -rw-r--r-- 1 cdimarebaits staff    0 Aug 26 09:34 setup.cfg
-4.0K -rw-r--r-- 1 cdimarebaits staff   38 Aug 26 09:34 setup.py
-4.0K -rw-r--r-- 1 cdimarebaits staff 3.3K Aug 26 09:34 tasks.py
-
-$ cat ./test/README.md
-# Test Package
-
-A package to test that an engineer has setup TypeScript and Bitbucket correctly.
+cdimarebaits@JC4DTD9T9W cookiecutter-typescript-express % ls test-express
+total 312K
+   0 drwxr-xr-x 12 cdimarebaits staff  384 Nov 13 10:29 .git/
+   0 drwxr-xr-x  5 cdimarebaits staff  160 Nov 13 10:29 src/
+   0 drwxr-xr-x  3 cdimarebaits staff   96 Nov 13 10:29 test/
+4.0K -rw-r--r--  1 cdimarebaits staff   52 Nov 13 10:29 .dockerignore
+   0 -rw-r--r--  1 cdimarebaits staff    0 Nov 13 10:29 .env
+4.0K -rw-r--r--  1 cdimarebaits staff 2.1K Nov 13 10:29 .gitignore
+4.0K -rw-r--r--  1 cdimarebaits staff  275 Nov 13 10:29 .npmrc
+4.0K -rw-r--r--  1 cdimarebaits staff  316 Nov 13 10:29 Dockerfile
+4.0K -rw-r--r--  1 cdimarebaits staff  111 Nov 13 10:29 README.md
+4.0K -rw-r--r--  1 cdimarebaits staff   78 Nov 13 10:29 TODO.md
+4.0K -rw-r--r--  1 cdimarebaits staff 2.6K Nov 13 10:29 bitbucket-pipelines.yaml
+4.0K -rw-r--r--  1 cdimarebaits staff  375 Nov 13 10:29 docker-compose.yaml
+4.0K -rw-r--r--  1 cdimarebaits staff  217 Nov 13 10:29 eslint.config.mjs
+4.0K -rw-r--r--  1 cdimarebaits staff  155 Nov 13 10:29 jest.config.js
+264K -rw-r--r--  1 cdimarebaits staff 262K Nov 13 10:29 package-lock.json
+4.0K -rw-r--r--  1 cdimarebaits staff 1.9K Nov 13 10:29 package.json
+4.0K -rw-r--r--  1 cdimarebaits staff  290 Nov 13 10:29 tsconfig.json
 ...
 ```
 
@@ -56,7 +74,7 @@ Due to the `hooks/post_gen_project.sh` hook, you should have a new git repositor
 on your local machine that you can publish to Bitbucket when you're ready.
 
 ```shell
-$ cd ./test-package && git log
+$ cd ./test-express && git log
 commit 665f447c5a5188dcf972ed9cf19abe980f5bcdd2 (HEAD -> main)
 Author: Christian DiMare-Baits <cdimarebaits@pryoninc.com>
 Date:   Mon Aug 26 09:51:32 2024 -0500

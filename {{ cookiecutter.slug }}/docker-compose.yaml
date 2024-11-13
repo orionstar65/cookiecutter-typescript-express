@@ -11,6 +11,8 @@ services:
       - "./docker/secrets:/var/secrets"
 
   app:
+    build:
+      context: .
     container_name: "${COMPOSE_PROJECT_NAME}.app"
     command: "npm run start:development"
     ports:
