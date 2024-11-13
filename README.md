@@ -1,4 +1,4 @@
-# Cookiecutter Python Package
+# Cookiecutter TypeScript Express
 
 Cookiecutter Python Package is a `cookiecutter` template that makes generating
 new Python packages at Pryon easier and more standardized!
