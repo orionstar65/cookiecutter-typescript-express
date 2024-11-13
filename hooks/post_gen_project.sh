@@ -16,6 +16,9 @@ git init
 git add .
 git commit -am "Generated from pryoninc:cookiecutter-typescript-express"
 
+# Install the project so that we can start using `npm run`
+npm install
+
 # # Push the local repo to Bitbucket
 # git remote add origin git@bitbucket.org:pryoninc/{{ cookiecutter.slug }}.git
 # git push -u origin main
