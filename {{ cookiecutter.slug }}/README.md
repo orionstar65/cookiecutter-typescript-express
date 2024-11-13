@@ -1,6 +1,6 @@
 # {{ cookiecutter.slug }}
 
-## {{ cookietcutter.name }}
+## {{ cookiecutter.name }}
 
 {{ cookiecutter.description }}
 
