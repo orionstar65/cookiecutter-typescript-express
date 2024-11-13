@@ -43,6 +43,13 @@ Initialized empty Git repository in /Users/cdimarebaits/Documents/bitbucket.org/
  create mode 100644 src/settings.ts
  create mode 100644 test/pass.test.ts
  create mode 100644 tsconfig.json
+
+added 534 packages, and audited 535 packages in 2s
+
+84 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
 ```
 
 The new package is generated in your current working directory.
