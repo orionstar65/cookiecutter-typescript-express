@@ -1,6 +1,12 @@
 # {{ cookiecutter.slug }}
 
-## {{ cookitcutter.name }}
+## {{ cookietcutter.name }}
 
 {{ cookiecutter.description }}
 
+## Usage
+
+```shell
+$ docker compose up app
+
+```
