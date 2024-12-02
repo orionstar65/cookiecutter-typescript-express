@@ -20,7 +20,6 @@ bitbucket_secrets() {
         base64 --decode > "/var/secrets/gcloud/credentials.json"
 
     export GOOGLE_APPLICATION_CREDENTIALS="/var/secrets/gcloud/credentials.json"
-    export PARAGON_SIGNING_KEY_PATH="/var/secrets/paragon/${PARAGON_PROJECT}/signing-key"
 
     # list secrets
     ls -R /var/secrets
