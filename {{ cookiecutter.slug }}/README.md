@@ -2,7 +2,7 @@
 
 ## {{ cookiecutter.name}}
 
-{{ cookiecutter.deescription }}
+{{ cookiecutter.description }}
 
 ## Usage
 
