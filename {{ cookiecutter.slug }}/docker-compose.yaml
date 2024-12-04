@@ -1,21 +1,23 @@
 name: "{{ cookiecutter.slug }}"
 
 services:
-  devbox: &devbox
+  base: &base
     build:
       context: .
-    command: "/bin/sh"
     env_file: ".env"
     volumes:
-      - ".:/app"
       - "./docker/secrets:/var/secrets"
 
   app:
-    build:
-      context: .
+    <<: *base
     container_name: "${COMPOSE_PROJECT_NAME}.app"
-    command: "npm run start:development"
     ports:
-      - "8080:8080"
+      - "8000:8000"
+
+  devbox: &devbox
+    <<: *base
+    container_name: "${COMPOSE_PROJECT_NAME}.devbox"
+    entrypoint: "/bin/sh"
     volumes:
+      - ".:/app"
       - "./docker/secrets:/var/secrets"
