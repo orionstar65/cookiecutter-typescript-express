@@ -1,6 +1,5 @@
 ARG GCLOUD_PROJECT="operations-214718"
 ARG NODE_VERSION="22"
-ARG SERVICE_PORT="8000"
 
 FROM us-docker.pkg.dev/${GCLOUD_PROJECT}/chainguardremote/pryon/node:${NODE_VERSION} AS node
 
