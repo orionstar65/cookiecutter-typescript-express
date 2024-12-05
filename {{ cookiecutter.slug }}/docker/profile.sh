@@ -11,15 +11,17 @@ check_return() {
     fi
 }
 
+export check_return
+
 # ! Configure any secret environment variables here
 bitbucket_secrets() {
-    mkdir -p "/var/secrets/gcloud"
+    mkdir -p "/var/secrets/gcloud/pryon-helm2"
 
     # gcloud credentials
-    echo "${GCLOUD_API_KEYFILE}" |
-        base64 --decode > "/var/secrets/gcloud/credentials.json"
+    echo "${SA_PRYON_HELM2_GCLOUD_API_KEYFILE}" |
+        base64 --decode > "/var/secrets/gcloud/pryon-helm2/credentials.json"
 
-    export GOOGLE_APPLICATION_CREDENTIALS="/var/secrets/gcloud/credentials.json"
+    export GOOGLE_APPLICATION_CREDENTIALS="/var/secrets/gcloud/pryon-helm2/credentials.json"
 
     # list secrets
     ls -R /var/secrets
@@ -27,20 +29,14 @@ bitbucket_secrets() {
 
 # gcloud Variables / Login
 export CLOUDSDK_CORE_DISABLE_PROMPTS=1
-export GOOGLE_CLOUD_PROJECT="${GCLOUD_PROJECT:-operations-214718}"
+export CLOUDSDK_CORE_PROJECT="${GCLOUD_PROJECT:-operations-214718}"
 export GOOGLE_DOCKER_REGISTRY="us-docker.pkg.dev"
-
-gcloud config set project "${GOOGLE_CLOUD_PROJECT}"
-gcloud auth activate-service-account --key-file="${GOOGLE_APPLICATION_CREDENTIALS}"
-gcloud auth configure-docker "${GOOGLE_DOCKER_REGISTRY}"
-gcloud auth print-access-token
 
 # Docker Variables
 export DOCKER_BUILDKIT=0
 export DOCKER_REGISTRY_HOST="${GOOGLE_DOCKER_REGISTRY}"
 export DOCKER_REGISTRY_PORT=5443
 
-export check_return
 
 # TODO: Support multiple image builds.
 #
@@ -51,10 +47,14 @@ export check_return
 if [ $CI ]; then
     export PATH="/usr/bin:$PATH"
     export DOCKER_REGISTRY="${DOCKER_REGISTRY_HOST}"
-    export DOCKER_REPOSITORY="${DOCKER_REGISTRY}/${GOOGLE_CLOUD_PROJECT}/pryon/${BITBUCKET_REPO_SLUG}"
+    export DOCKER_REPOSITORY="${DOCKER_REGISTRY}/${CLOUDSDK_CORE_PROJECT}/pryon/${BITBUCKET_REPO_SLUG}"
     export DOCKER_IMAGE="${DOCKER_REPOSITORY}:pipeline-${BITBUCKET_BUILD_NUMBER}"
 
     bitbucket_secrets
+
+    gcloud auth activate-service-account --key-file="${GOOGLE_APPLICATION_CREDENTIALS}"
+    gcloud auth configure-docker "${GOOGLE_DOCKER_REGISTRY}"
+    gcloud auth print-access-token
 fi
 
 # Read more about the variables that are accessible in Bitbucket Pipelines
