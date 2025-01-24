@@ -10,13 +10,13 @@ services:
 
   app:
     <<: *base
-    container_name: "${COMPOSE_PROJECT_NAME}.app"
+    container_name: "{{ cookiecutter.slug }}-app"
     ports:
-      - "8080:8080"
+      - "8081:8081"
 
   devbox: &devbox
     <<: *base
-    container_name: "${COMPOSE_PROJECT_NAME}.devbox"
+    container_name: "{{ cookiecutter.slug }}-devbox"
     entrypoint: "/bin/sh"
     volumes:
       - ".:/app"
