@@ -4,7 +4,7 @@
     "email": "{{ cookiecutter.username }}@pryoninc.com",
     "name": "Hello Express",
     "slug": "{{ cookiecutter.name | slugify }}",
-    "package": "{{ cookiecutter.slug | replace('-', '_') }}",
-    "version": "0.1.0",
+    "package": "{{ cookiecutter.slug  }}",
+    "version": "0.0.0",
     "description": "Example express app template."
 }

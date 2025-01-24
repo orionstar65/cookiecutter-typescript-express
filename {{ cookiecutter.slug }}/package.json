@@ -57,20 +57,21 @@
     "typescript-eslint": "^8.14.0"
   },
   "scripts": {
-    "clean": "shx rm -rf ./dist ./.logs",
     "prebuild": "npm run clean",
+    "pretest": "npm run lint",
+    "preversion": "npm run test",
+    "clean": "shx rm -rf ./dist ./.logs",
     "build": "tsc -b",
-    "postbuild": "tsc-alias",
+    "build:docker": "docker compose build --build-arg NPM_TOKEN=$(gcloud auth print-access-token)",
     "format": "prettier --write src",
     "lint": "tslint src/**/*.ts && prettier --check src",
     "login": "npx google-artifactregistry-auth",
-    "postlogin": "gcloud auth configure-docker \"us-docker.pkg.dev\"",
     "start": "node dist/index.js",
-    "pretest": "npm run lint",
-    "test": "jest",
-    "preversion": "npm run test",
-    "version:show": "npm pkg get version --workspaces=false | tr -d \\\"",
-    "version:tag": "version=$(npm run version:show --silent) && echo \"v${version}\"",
+    "test": "NODE_OPTIONS=\"--experimental-vm-modules\" NODE_ENV=\"local\" jest",
+    "version:semvar": "npm pkg get version --workspaces=false | tr -d \\\"",
+    "version:tag": "version=$(npm run version --silent) && echo \"v${version}\"",
+    "postbuild": "tsc-alias",
+    "postlogin": "gcloud auth configure-docker \"us-docker.pkg.dev\"",
     "postversion": "git push && git push --tags"
   }
 }
