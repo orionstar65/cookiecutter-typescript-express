@@ -1,0 +1,4 @@
+charts
+tmpcharts*
+Chart.lock
+*.tgz

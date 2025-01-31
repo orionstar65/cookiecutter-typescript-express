@@ -3,6 +3,17 @@
 # Exit if any of the intermediate steps fail
 set -e
 
+APP_NAME=$(npm run get:name --silent)
+APP_VERSION=$(npm run get:semver --silent)
+APP_HOME_PAGE=$(npm run get:home --silent)
+
+echo "-------------------------------------------"
+echo "appName: $APP_NAME"
+echo "appVersion: $APP_VERSION"
+echo "appHomePage: $APP_HOME_PAGE"
+echo "-------------------------------------------"
+
+
 check_return() {
     retval=$?
     if [ $retval -ne 0 ]; then
@@ -11,7 +22,6 @@ check_return() {
     fi
 }
 
-export check_return
 
 # ! Configure any secret environment variables here
 bitbucket_secrets() {
@@ -27,6 +37,7 @@ bitbucket_secrets() {
     ls -R /var/secrets
 }
 
+
 # gcloud Variables / Login
 export CLOUDSDK_CORE_DISABLE_PROMPTS=1
 export CLOUDSDK_CORE_PROJECT="${GCLOUD_PROJECT:-operations-214718}"
@@ -37,6 +48,9 @@ export DOCKER_BUILDKIT=0
 export DOCKER_REGISTRY_HOST="${GOOGLE_DOCKER_REGISTRY}"
 export DOCKER_REGISTRY_PORT=5443
 
+# Helm variables
+export HELM_REGISTRY="pryon-helm-charts"
+export HELM_REGISTRY_URL="oci://${GOOGLE_DOCKER_REGISTRY}/${CLOUDSDK_CORE_PROJECT}/${HELM_REGISTRY}"
 
 # TODO: Support multiple image builds.
 #
@@ -51,10 +65,8 @@ if [ $CI ]; then
     export DOCKER_IMAGE="${DOCKER_REPOSITORY}:pipeline-${BITBUCKET_BUILD_NUMBER}"
 
     bitbucket_secrets
-
     gcloud auth activate-service-account --key-file="${GOOGLE_APPLICATION_CREDENTIALS}"
     gcloud auth configure-docker "${GOOGLE_DOCKER_REGISTRY}"
-    gcloud auth print-access-token
 fi
 
 # Read more about the variables that are accessible in Bitbucket Pipelines
@@ -62,3 +74,5 @@ fi
 #
 #    https://support.atlassian.com/bitbucket-cloud/docs/variables-and-secrets/
 #
+export check_return
+export login

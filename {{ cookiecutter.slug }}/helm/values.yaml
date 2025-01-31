@@ -1,0 +1,108 @@
+
+serviceName: "{{ cookiecutter.slug }}"
+fullnameOverride: "int-{{ cookiecutter.slug }}"
+replicaCount: 1
+revisionHistoryLimit: 5
+image:
+  registry: "invalidRegistry"
+  repository: "{{ cookiecutter.slug }}"
+  tag: "invalidTag"
+
+command: []
+args: []
+
+ingress:
+  gateways: []
+  hosts:
+    - "int-{{ cookiecutter.slug }}.pryon.svc.cluster.local"
+
+restPort: 8000
+configMap:
+  data:
+    listen_port: "8000"
+
+service:
+  enableREST: true
+  enableGRPC: false
+
+resources:
+  requests:
+    memory: "8Gi"
+    cpu: 1
+  limits:
+    memory: "8Gi"
+    cpu: 1
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 1
+  targetCPU: 60
+  targetMemory: 80
+
+podAnnotations: null
+podLabels: null
+podSecurityContext:
+  enabled: false
+containerSecurityContext:
+  enabled: false
+
+updateStrategy:
+  type: "RollingUpdate"
+
+# Environment
+serviceEnvVars:
+  - name: "PRYON_DEPLOYMENT_NAME"
+    value: "pryon-platform"
+
+  - name: "PRYON_CRYPTO"
+    value: "/pryon/secrets/crypto.json"
+
+  - name: "PRYON_REST_LISTEN_PORT"
+    value: "8000"
+
+extraEnvVarsConfigMap: ""
+extraEnvVarsSecret: ""
+
+# Volumes
+extraVolumes:
+  - name: "int-{{ cookiecutter.slug }}-configs"
+    configMap:
+      name: "int-{{ cookiecutter.slug }}"
+
+  - name: "int-{{ cookiecutter.slug }}-secrets"
+    secret:
+      secretName: "int-{{ cookiecutter.slug }}"
+
+extraVolumeMounts:
+  - name: "int-{{ cookiecutter.slug }}-configs"
+    mountPath: "/pryon/conf"
+
+  - name: "int-{{ cookiecutter.slug }}-secrets"
+    mountPath: "/pryon/secrets"
+    readOnly: true
+
+# Healthchecks
+livenessProbe:
+  httpGet:
+    path: "/alive"
+    port: 8000
+
+  initialDelaySeconds: 120
+  periodSeconds: 3
+  timeoutSeconds: 2
+  successThreshold: 1
+  failureThreshold: 7
+
+readinessProbe:
+  httpGet:
+    path: "/health"
+    port: 8000
+
+  initialDelaySeconds: 120
+  periodSeconds: 3
+  timeoutSeconds: 2
+  successThreshold: 2
+  failureThreshold: 7
+
+secret: {}
