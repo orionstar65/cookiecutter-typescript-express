@@ -28,6 +28,7 @@ definitions:
           - node_modules/**
         script:
           - ./docker/profile.sh
+          - npm run login
           - npm install
           - npm run build
 
