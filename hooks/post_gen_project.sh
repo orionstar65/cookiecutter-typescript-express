@@ -17,6 +17,7 @@ git add .
 git commit -am "Generated from pryoninc:cookiecutter-typescript-express"
 
 # Install the project so that we can start using `npm run`
+npm run login
 npm install
 
 # # Push the local repo to Bitbucket
