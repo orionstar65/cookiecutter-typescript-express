@@ -1,4 +1,3 @@
-import createErrorHandler from "error-handler-json";
 import { Express } from "express";
 import expressListRoutes from "express-list-routes";
 
@@ -9,14 +8,16 @@ import pkg from "../package.json" with { type: "json" };
 
 const { app, start } = new Server();
 
-function init(app: Express) {
+// Initialize any router-level middlewares, like authentication.
+// export this for testing
+export function init(app: Express) {
   app.use("/api", router);
-  app.use(createErrorHandler({}));
 }
 
 init(app);
 export default app;
 
+// if __name__ == "__main__":
 if (import.meta.url.endsWith(pkg.module)) {
   start();
   expressListRoutes(app);
