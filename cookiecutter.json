@@ -1,10 +1,10 @@
 {
-    "author": "Christian DiMare-Baits",
-    "username": "cdimarebaits",
-    "email": "{{ cookiecutter.username }}@pryoninc.com",
-    "name": "Hello Express",
-    "slug": "{{ cookiecutter.name | slugify }}",
-    "package": "{{ cookiecutter.slug  }}",
-    "version": "0.0.0",
-    "description": "Example express app template."
+  "author": "Christian DiMare-Baits",
+  "username": "cdimarebaits",
+  "email": "{{ cookiecutter.username }}@pryoninc.com",
+  "name": "Hello Express",
+  "slug": "{{ cookiecutter.name | slugify }}",
+  "package": "{{ cookiecutter.slug }}",
+  "version": "0.0.0",
+  "description": "Example express app template."
 }
