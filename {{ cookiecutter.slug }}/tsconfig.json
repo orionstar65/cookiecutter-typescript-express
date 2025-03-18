@@ -22,13 +22,9 @@
     // <!-- END   emitOptions -->
 
     "paths": {
-      "@pryon/{{ cookiecutter.slug }}/*": [ "./*" ]
+      "@pryon/{{ cookiecutter.slug }}/*": ["./*"]
     }
   },
   "include": ["./src/**/*"],
-  "exclude": [
-    "node_modules",
-    "**/*.spec.*",
-    "**/*.test.*"
-  ]
+  "exclude": ["node_modules", "**/*.spec.*", "**/*.test.*"]
 }
