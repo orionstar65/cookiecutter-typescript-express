@@ -1,7 +1,7 @@
 ARG GCLOUD_PROJECT="operations-214718"
 ARG NODE_VERSION="22"
 
-FROM us-docker.pkg.dev/${GCLOUD_PROJECT}/chainguardremote/pryon/node:${NODE_VERSION} AS node
+FROM us-docker.pkg.dev/${GCLOUD_PROJECT}/chainguarddirect/pryoninc.com/node:${NODE_VERSION} AS node
 
 ARG NPM_REGISTRY="us-central1-npm.pkg.dev/operations-214718/pryon-ui-library"
 ARG NPM_TOKEN

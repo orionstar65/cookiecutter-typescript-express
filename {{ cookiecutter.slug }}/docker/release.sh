@@ -5,6 +5,7 @@ set -e
 
 source ${BITBUCKET_CLONE_DIR:-.}/profile.sh
 
+
 bitbucket_build() {
     # Bitbucket build
     docker build ${BITBUCKET_CLONE_DIR}                         \
@@ -25,28 +26,33 @@ bitbucket_build() {
 }
 
 bitbucket_release() {
+    # ALWAYS push the pipeline tag (e.g. `pipeline-1234`)
     docker push ${DOCKER_IMAGE}
     check_return
 
-    # Add our release branch tagging
+    # Additional tagging
+    # ALWAYS push release branch tagging, (e.g. 1.0.1-main.1234)
     if [ "${BITBUCKET_BRANCH}" ]; then
         tag="${DOCKER_REPOSITORY}:${APP_VERSION}-${BITBUCKET_BRANCH}.${BITBUCKET_BUILD_NUMBER}"
         gcloud artifacts docker tags add "${DOCKER_IMAGE}" "${tag}"
         check_return
     fi
 
-    # "main" releases "latest" tag
+    # SOMETIMES "main" releases "latest"
+    # as a direct result of a `merge` to `main`
     if [ "${BITBUCKET_BRANCH}" == "main" ]; then
         tag="${DOCKER_REPOSITORY}:latest"
         gcloud artifacts docker tags add "${DOCKER_IMAGE}" "${tag}"
         check_return
 
-    # "tag" releases the version as a tag (v1.0.1, etc.)
+    # SOMETIMES "git tag" releases the version as a tag, (e.g. 1.0.1)
+    # The direct result of a `git push --tags`
     elif [ "${BITBUCKET_TAG}" == "v${APP_VERSION}" ]; then
         tag="${DOCKER_REPOSITORY}:${APP_VERSION}"
         gcloud artifacts docker tags add "${DOCKER_IMAGE}" "${tag}"
         check_return
     fi
+
 }
 
 if [ $CI ]; then
