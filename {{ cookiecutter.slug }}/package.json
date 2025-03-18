@@ -61,7 +61,7 @@
     "pretest": "npm run lint",
     "preversion": "npm run test",
     "clean": "shx rm -rf ./dist ./.logs ./node_modules",
-    "docker:build": "docker compose build --build-arg NPM_TOKEN=$(gcloud auth print-access-token)",
+    "docker:build": "npm run login && docker compose build --build-arg NPM_TOKEN=$(gcloud auth print-access-token)",
     "build": "tsc --build && tsc-alias",
     "format": "prettier --write src && git diff",
     "get:name": "npm pkg get name --workspaces=false | tr -d \\\"",
