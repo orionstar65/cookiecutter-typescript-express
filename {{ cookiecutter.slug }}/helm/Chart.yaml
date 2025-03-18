@@ -1,13 +1,13 @@
 apiVersion: "v2"
 type: "application"
 name: "{{ cookiecutter.slug }}"
-version: 0.0.0
-description: "{{ cookiecutter.description }}"
+version: 0.0.6
+description: "Example express app template."
 home: "https://bitbucket.org/pryoninc/{{ cookiecutter.slug }}#readme"
 
 maintainers:
-  - name: "{{ cookiecutter.author }}"
-    email: "{{ cookiecutter.email }}"
+  - name: "Christian DiMare-Baits"
+    email: "cdimarebaits@pryoninc.com"
 
 dependencies:
   - name: "pryon-microservice"

@@ -1,29 +1,38 @@
 
+# Annotations
 serviceName: "{{ cookiecutter.slug }}"
 fullnameOverride: "int-{{ cookiecutter.slug }}"
-replicaCount: 1
+podAnnotations: null
+podLabels: null
 revisionHistoryLimit: 5
-image:
-  registry: "invalidRegistry"
-  repository: "{{ cookiecutter.slug }}"
-  tag: "invalidTag"
 
+# Service
 command: []
 args: []
+image:
+  registry: "us-docker.pkg.dev/operations-214718/pryon"
+  repository: "{{ cookiecutter.slug }}"
+  tag: "latest"
 
-ingress:
-  gateways: []
-  hosts:
-    - "int-{{ cookiecutter.slug }}.pryon.svc.cluster.local"
-
-restPort: 8000
 configMap:
   data:
-    listen_port: "8000"
+    listen_port: "8080"
+
+restPort: 8080
 
 service:
   enableREST: true
   enableGRPC: false
+
+# Pod Resources
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 1
+  targetCPU: 60
+  targetMemory: 80
+
+replicaCount: 1
 
 resources:
   requests:
@@ -33,17 +42,9 @@ resources:
     memory: "8Gi"
     cpu: 1
 
-autoscaling:
-  enabled: false
-  minReplicas: 1
-  maxReplicas: 1
-  targetCPU: 60
-  targetMemory: 80
-
-podAnnotations: null
-podLabels: null
 podSecurityContext:
   enabled: false
+
 containerSecurityContext:
   enabled: false
 
@@ -51,18 +52,30 @@ updateStrategy:
   type: "RollingUpdate"
 
 # Environment
+secret: {}
+extraEnvVarsConfigMap: ""
+extraEnvVarsSecret: ""
 serviceEnvVars:
+  - name: "NODE_ENV"
+    value: "production"
+
+  - name: "NODE_OPTIONS"
+    value: "--max-old-space-size=4096"
+
   - name: "PRYON_DEPLOYMENT_NAME"
     value: "pryon-platform"
+
+  - name: "PRYON_SECRETS"
+    value: "/pryon/secrets"
 
   - name: "PRYON_CRYPTO"
     value: "/pryon/secrets/crypto.json"
 
   - name: "PRYON_REST_LISTEN_PORT"
-    value: "8000"
+    value: "8080"
 
-extraEnvVarsConfigMap: ""
-extraEnvVarsSecret: ""
+  - name: "PRYON_ACC_HOSTPORT"
+    value: "http://ext-access.pryon.svc.cluster.local:8080"
 
 # Volumes
 extraVolumes:
@@ -86,7 +99,7 @@ extraVolumeMounts:
 livenessProbe:
   httpGet:
     path: "/alive"
-    port: 8000
+    port: 8080
 
   initialDelaySeconds: 120
   periodSeconds: 3
@@ -97,7 +110,7 @@ livenessProbe:
 readinessProbe:
   httpGet:
     path: "/health"
-    port: 8000
+    port: 8080
 
   initialDelaySeconds: 120
   periodSeconds: 3
@@ -105,4 +118,11 @@ readinessProbe:
   successThreshold: 2
   failureThreshold: 7
 
-secret: {}
+# Ingress
+ingress:
+  hosts:
+    - "int-{{ cookiecutter.slug }}.pryon.svc.cluster.local"
+  gateways: []
+  HTTPRoutes:
+    - match:
+        - port: 8080
