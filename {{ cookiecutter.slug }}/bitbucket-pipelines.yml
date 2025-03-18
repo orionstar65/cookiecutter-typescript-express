@@ -1,11 +1,11 @@
-options:
-  docker: true
-  max-time: 5
-
 image:
   name: us-docker.pkg.dev/operations-214718/pryon/gcloud-sdk-nodejs:0.5.0-main.1144
   username: _json_key_base64
   password: $SA_PRYON_HELM2_GCLOUD_API_KEYFILE
+
+options:
+  docker: true
+  max-time: 5
 
 definitions:
   caches:
@@ -27,7 +27,7 @@ definitions:
           - dist/**
           - node_modules/**
         script:
-          - npm run activate
+          - source ./profile.sh
           - npm run login
           - npm install
           - npm run build
@@ -36,7 +36,8 @@ definitions:
         <<: *base-step
         name: Test
         script:
-          - npm run activate
+          - source ./profile.sh
+          - npm run login
           - npm install
           - npm run lint
           - npm run test
@@ -53,10 +54,6 @@ definitions:
     - step: &release-helm
         <<: *base-step
         name: Release Helm
-        image:
-          name: us-docker.pkg.dev/operations-214718/pryon/gcloud-sdk-plus:0.1.0-master.917
-          username: _json_key_base64
-          password: $SA_PRYON_HELM2_GCLOUD_API_KEYFILE
         condition:
           changesets:
             includePaths:
@@ -64,20 +61,27 @@ definitions:
         script:
           - ./helm/release.sh
 
+        image:
+          name: us-docker.pkg.dev/operations-214718/pryon/gcloud-sdk-plus:0.1.0-master.917
+          username: _json_key_base64
+          password: $SA_PRYON_HELM2_GCLOUD_API_KEYFILE
+
 pipelines:
   default:
     - step: *init
     - step: *test
+    - step: *release-docker
 
   branches:
-    "*":
+    main:
       - step: *init
       - step: *test
       - step: *release-docker
+      - step: *release-helm
 
   tags:
     v*:
       - step: *init
       - step: *test
       - step: *release-docker
-      - step: *release-helm
+

@@ -3,15 +3,15 @@
 # Exit if any of the intermediate steps fail
 set -e
 
-APP_NAME=$(npm run get:name --silent)
-APP_VERSION=$(npm run get:semver --silent)
-APP_HOME_PAGE=$(npm run get:home --silent)
+export APP_NAME=$(npm run get:name --silent)
+export APP_VERSION=$(npm run get:semver --silent)
+export APP_HOME_PAGE=$(npm run get:home --silent)
 
-echo "-------------------------------------------"
+echo "---"
 echo "appName: $APP_NAME"
 echo "appVersion: $APP_VERSION"
 echo "appHomePage: $APP_HOME_PAGE"
-echo "-------------------------------------------"
+echo "---"
 
 
 check_return() {
@@ -27,7 +27,7 @@ check_return() {
 bitbucket_secrets() {
     mkdir -p "/var/secrets/gcloud/pryon-helm2"
 
-    # gcloud credentials
+    # gcloud CLI credentials
     echo "${SA_PRYON_HELM2_GCLOUD_API_KEYFILE}" |
         base64 --decode > "/var/secrets/gcloud/pryon-helm2/credentials.json"
 
@@ -75,4 +75,3 @@ fi
 #    https://support.atlassian.com/bitbucket-cloud/docs/variables-and-secrets/
 #
 export check_return
-export login
