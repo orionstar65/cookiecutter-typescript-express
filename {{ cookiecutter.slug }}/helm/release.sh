@@ -38,9 +38,9 @@ function helm_release() {
 
 if [ $CI ]; then
   cd "${BITBUCKET_CLONE_DIR}/helm"
-  login
-  build
-  release
+  helm_login
+  helm_build
+  helm_release
   cd $BITBUCKET_CLONE_DIR
 fi
 

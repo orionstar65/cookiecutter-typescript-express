@@ -1,5 +1,5 @@
 image:
-  name: us-docker.pkg.dev/operations-214718/pryon/gcloud-sdk-nodejs:0.5.0-main.1144
+  name: us-docker.pkg.dev/operations-214718/pryon/gcloud-sdk-plus:0.14.0-main.1236
   username: _json_key_base64
   password: $SA_PRYON_HELM2_GCLOUD_API_KEYFILE
 
@@ -60,11 +60,6 @@ definitions:
               - "helm/Chart.yaml"
         script:
           - ./helm/release.sh
-
-        image:
-          name: us-docker.pkg.dev/operations-214718/pryon/gcloud-sdk-plus:0.1.0-master.917
-          username: _json_key_base64
-          password: $SA_PRYON_HELM2_GCLOUD_API_KEYFILE
 
 pipelines:
   default:

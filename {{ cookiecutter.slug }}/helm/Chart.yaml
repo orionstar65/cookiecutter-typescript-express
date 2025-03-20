@@ -1,8 +1,8 @@
 apiVersion: "v2"
 type: "application"
 name: "{{ cookiecutter.slug }}"
-version: 0.0.6
-description: "Example express app template."
+version: 0.0.0
+description: "{{ cookiecutter.description }}"
 home: "https://bitbucket.org/pryoninc/{{ cookiecutter.slug }}#readme"
 
 maintainers:
