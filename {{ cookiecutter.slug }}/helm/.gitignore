@@ -2,3 +2,4 @@ charts
 tmpcharts*
 Chart.lock
 *.tgz
+manifest.yaml
