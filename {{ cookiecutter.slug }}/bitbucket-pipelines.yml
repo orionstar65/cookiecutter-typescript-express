@@ -1,5 +1,5 @@
 image:
-  name: us-docker.pkg.dev/operations-214718/pryon/gcloud-sdk-plus:0.14.0-main.1236
+  name: us-docker.pkg.dev/operations-214718/pryon/gcloud-sdk-plus:0.17.0-main.1249
   username: _json_key_base64
   password: $SA_PRYON_HELM2_GCLOUD_API_KEYFILE
 
@@ -49,6 +49,10 @@ definitions:
           - docker/**
         script:
           - ./docker/release.sh
+          - snyk container test $(cat image_path) || true
+          - pipe: docker://us-docker.pkg.dev/operations-214718/pryon/vulnscan:0.1.0
+            variables:
+              IMAGE_NAME: $(cat image_path)
 
     # ! ALERT: You MUST change the chart (at least 'version') to trigger
     - step: &release-helm

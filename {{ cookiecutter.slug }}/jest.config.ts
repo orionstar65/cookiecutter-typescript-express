@@ -1,4 +1,5 @@
 import { createJsWithTsEsmPreset, type JestConfigWithTsJest } from 'ts-jest'
+import "dotenv/config";
 
 const esmPreset = createJsWithTsEsmPreset({
   diagnostics: true
@@ -11,6 +12,7 @@ const config: JestConfigWithTsJest = {
     '^@pryon/{{ cookiecutter.slug }}/(.*).js$': '<rootDir>/src/$1',
   },
   transformIgnorePatterns: ['node_modules'],
+  testPathIgnorePatterns: [".scratch", "dist", "node_modules"],
 };
 
 console.log(JSON.stringify(config, null, 2));

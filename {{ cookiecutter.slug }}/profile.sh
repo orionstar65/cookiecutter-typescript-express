@@ -52,11 +52,10 @@ export DOCKER_REGISTRY_PORT=5443
 export HELM_REGISTRY="pryon-helm-charts"
 export HELM_REGISTRY_URL="oci://${GOOGLE_DOCKER_REGISTRY}/${CLOUDSDK_CORE_PROJECT}/${HELM_REGISTRY}"
 
-# TODO: Support multiple image builds.
+# Read more about the variables that are accessible in Bitbucket Pipelines
+# during $CI.
 #
-#   Probably best to create a `pipeline.sh` file that `source` imports the rest
-#   of the pipeline step code and loops over variables. (Keeps it decoupled from
-#   the implementation of the steps.)
+#    https://support.atlassian.com/bitbucket-cloud/docs/variables-and-secrets/
 #
 if [ $CI ]; then
     export PATH="/usr/bin:$PATH"
@@ -69,9 +68,4 @@ if [ $CI ]; then
     gcloud auth configure-docker "${GOOGLE_DOCKER_REGISTRY}"
 fi
 
-# Read more about the variables that are accessible in Bitbucket Pipelines
-# during $CI.
-#
-#    https://support.atlassian.com/bitbucket-cloud/docs/variables-and-secrets/
-#
 export check_return

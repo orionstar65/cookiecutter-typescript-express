@@ -5,6 +5,16 @@ set -e
 
 source ${BITBUCKET_CLONE_DIR:-.}/profile.sh
 
+APP_NAME=$(npm run get:name --silent) || ""
+APP_VERSION=$(npm run get:semver --silent) || ""
+APP_HOME_PAGE=$(npm run get:home --silent) || ""
+
+echo "-------------------------------------------"
+echo "appName: $APP_NAME"
+echo "appVersion: $APP_VERSION"
+echo "appHomePage: $APP_HOME_PAGE"
+echo "-------------------------------------------"
+
 
 bitbucket_build() {
     # Bitbucket build
@@ -56,6 +66,7 @@ bitbucket_release() {
 }
 
 if [ $CI ]; then
+    echo ${DOCKER_IMAGE} > image_path
     bitbucket_build
     bitbucket_release
 fi

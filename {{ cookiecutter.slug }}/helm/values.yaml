@@ -23,23 +23,27 @@ restPort: 8080
 service:
   enableREST: true
   enableGRPC: false
+  enableMetrics: true
+
+networking:
+  metricsport: 8080
 
 # Pod Resources
 autoscaling:
   enabled: false
   minReplicas: 1
   maxReplicas: 1
-  targetCPU: 60
+  targetCPU: 80
   targetMemory: 80
 
 replicaCount: 1
 
 resources:
   requests:
-    memory: "8Gi"
+    memory: "1Gi"
     cpu: 1
   limits:
-    memory: "8Gi"
+    memory: "1Gi"
     cpu: 1
 
 podSecurityContext:
