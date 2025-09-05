@@ -3,7 +3,7 @@
   "type": "module",
   "version": "{{ cookiecutter.version }}",
   "license": "UNLICENSED",
-  "author": "{{ cookiecutter.author }}",
+  "author": "{{ cookiecutter.email }}",
   "description": "{{ cookiecutter.description }}",
   "homepage": "https://bitbucket.org/pryoninc/{{ cookiecutter.slug }}",
   "repository": {
